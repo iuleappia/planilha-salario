@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿A Dónde Se Va Mi Sueldo? | Plantilla de Excel</title>
+<meta name="description" content="Descubre en 10 minutos a dónde se va tu dinero y cuánto puedes gastar al día hasta tu próximo pago. Plantilla lista para Excel y Google Sheets por US$ 6.90.">
+<meta property="og:title" content="¿A Dónde Se Va Mi Sueldo?">
+<meta property="og:description" content="Descubre cuánto puedes gastar al día hasta tu próximo pago. Excel y Google Sheets, por US$ 6.90.">
+<meta property="og:image" content="assets/og.jpg">
+<meta property="og:type" content="product">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --verde:#1E7145; --verde-escuro:#0E3B24; --verde-claro:#E2EFDA; --amarelo:#FFD54F;
+  --texto:#1d2b22; --cinza:#5b6b61; --fundo:#F6FAF7; --vermelho:#C0392B;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',Arial,sans-serif;color:var(--texto);background:#fff;line-height:1.6;font-size:17px}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+a.btn{display:inline-block;background:var(--amarelo);color:var(--verde-escuro);font-weight:800;font-size:1.1rem;
+  padding:18px 34px;border-radius:999px;text-decoration:none;box-shadow:0 6px 0 #c9a227;transition:transform .15s}
+a.btn:hover{transform:translateY(-2px)}
+a.btn:active{transform:translateY(3px);box-shadow:0 3px 0 #c9a227}
+.seguro{font-size:.88rem;color:inherit;opacity:.85;margin-top:14px}
+
+/* topo */
+header{background:var(--verde-escuro);color:#fff;padding:14px 0}
+header .wrap{display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:800;letter-spacing:.3px}.logo span{color:var(--amarelo)}
+header a{color:#fff;font-size:.9rem;font-weight:600;text-decoration:none;border:2px solid rgba(255,255,255,.4);padding:6px 16px;border-radius:999px}
+
+/* hero */
+.hero{background:linear-gradient(180deg,var(--verde-escuro),var(--verde));color:#fff;padding:56px 0 64px;text-align:center}
+.chip{display:inline-block;background:var(--amarelo);color:var(--verde-escuro);font-weight:700;font-size:.82rem;
+  padding:6px 18px;border-radius:999px;letter-spacing:.5px;margin-bottom:18px}
+.hero h1{font-size:clamp(2.1rem,5.5vw,3.4rem);line-height:1.12;font-weight:800;margin-bottom:16px}
+.hero h1 em{font-style:normal;color:var(--amarelo)}
+.hero p.sub{font-size:clamp(1.05rem,2.4vw,1.3rem);max-width:720px;margin:0 auto 30px;color:#e1f0e6}
+.hero img{width:100%;max-width:560px;margin:0 auto 30px;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.preco{margin-bottom:22px}
+.preco .de{display:block;font-size:.95rem;opacity:.8}
+.preco .por{font-size:2.6rem;font-weight:800;color:var(--amarelo);line-height:1.1}
+
+section{padding:64px 0}
+h2{font-size:clamp(1.6rem,3.8vw,2.3rem);line-height:1.2;text-align:center;margin-bottom:14px;color:var(--verde-escuro)}
+.lead{text-align:center;color:var(--cinza);max-width:700px;margin:0 auto 36px}
+
+/* dor */
+.dor{background:var(--fundo)}
+.dores{display:grid;gap:14px;max-width:720px;margin:0 auto}
+.dores div{background:#fff;border-left:5px solid var(--vermelho);padding:16px 20px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.dor .virada{text-align:center;font-weight:700;font-size:1.15rem;margin-top:30px;color:var(--verde)}
+
+/* demo */
+.tela{max-width:900px;margin:0 auto;background:#1c1c1e;padding:14px;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.18)}
+.tela img{border-radius:6px}
+.legenda{text-align:center;color:var(--cinza);font-size:.95rem;margin-top:16px}
+
+/* beneficios */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.card{background:#fff;border:2px solid var(--verde-claro);border-radius:16px;padding:24px}
+.card .ico{width:46px;height:46px;border-radius:12px;background:var(--verde);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.3rem;margin-bottom:14px}
+.card h3{font-size:1.08rem;margin-bottom:6px;color:var(--verde-escuro)}
+.card p{color:var(--cinza);font-size:.95rem}
+
+/* passos */
+.passos{background:var(--fundo)}
+.passo{display:flex;gap:18px;align-items:flex-start;max-width:720px;margin:0 auto 18px;background:#fff;padding:20px;border-radius:14px}
+.passo b{flex:0 0 46px;height:46px;border-radius:50%;background:var(--amarelo);color:var(--verde-escuro);display:flex;align-items:center;justify-content:center;font-size:1.3rem}
+.passo h3{font-size:1.05rem;color:var(--verde-escuro)}
+.passo p{color:var(--cinza);font-size:.95rem}
+.cores{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px;font-size:.9rem}
+.cores span{padding:6px 14px;border-radius:8px;font-weight:600}
+
+/* oferta */
+.oferta{background:linear-gradient(180deg,var(--verde),var(--verde-escuro));color:#fff;text-align:center}
+.oferta h2{color:#fff}
+.box{background:#fff;color:var(--texto);max-width:520px;margin:0 auto;border-radius:20px;padding:34px 28px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.box ul{list-style:none;text-align:left;margin:0 0 24px}
+.box li{padding:9px 0 9px 34px;position:relative;border-bottom:1px solid #eef3ef}
+.box li:before{content:"";position:absolute;left:0;top:12px;width:22px;height:22px;border-radius:50%;background:var(--verde)}
+.box li:after{content:"";position:absolute;left:8px;top:16px;width:5px;height:10px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.box .por{font-size:2.8rem;font-weight:800;color:var(--verde);line-height:1.1}
+.box .obs{font-size:.88rem;color:var(--cinza);margin-bottom:22px}
+.garantia{max-width:520px;margin:26px auto 0;font-size:.95rem;color:#e1f0e6}
+
+/* faq */
+details{max-width:720px;margin:0 auto 12px;background:var(--fundo);border-radius:12px;padding:16px 20px}
+summary{font-weight:700;cursor:pointer;color:var(--verde-escuro)}
+details p{margin-top:10px;color:var(--cinza)}
+.final{text-align:center;padding-top:10px}
+
+footer{background:var(--verde-escuro);color:#b9d3c2;text-align:center;padding:30px 20px;font-size:.88rem}
+footer a{color:#fff}
+
+/* barra fixa no celular */
+.fixa{display:none}
+@media(max-width:700px){
+  body{font-size:16px}
+  section{padding:48px 0}
+  .fixa{display:block;position:fixed;left:0;right:0;bottom:0;background:var(--verde-escuro);padding:10px 14px;z-index:9;text-align:center;box-shadow:0 -4px 14px rgba(0,0,0,.25)}
+  .fixa a.btn{width:100%;padding:14px;font-size:1rem}
+  footer{padding-bottom:90px}
+  .card{display:grid;grid-template-columns:46px 1fr;column-gap:14px;padding:18px}
+  .card .ico{margin-bottom:0;grid-row:span 2}
+  .grid{gap:12px}
+  .fixa{transform:translateY(110%);transition:transform .25s}
+  .fixa.on{transform:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="logo">IuleApp <span>Excel</span></div>
+    <a href="https://pay.hotmart.com/D109082704B">Comprar</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="wrap">
+    <span class="chip">PLANTILLA LISTA PARA USAR</span>
+    <h1>¿Tu sueldo se acaba<br><em>antes de fin de mes?</em></h1>
+    <p class="sub">Descubre en 10 minutos a dónde se va tu dinero y cuánto puedes gastar al día hasta tu próximo pago.</p>
+    <img src="assets/producto-800.jpg" alt="Plantilla ¿A Dónde Se Va Mi Sueldo? abierta en la laptop, mostrando cuánto se puede gastar al día" width="560" height="560">
+    <div class="preco">
+      <span class="de">Acceso inmediato por solo</span>
+      <span class="por">US$ 6.90</span>
+    </div>
+    <a class="btn" href="https://pay.hotmart.com/D109082704B">Quiero mi plantilla</a>
+    <p class="seguro">Pago seguro con Hotmart, en tu moneda local • Funciona en Excel y Google Sheets</p>
+  </div>
+</div>
+
+<!-- DOR -->
+<section class="dor">
+  <div class="wrap">
+    <h2>¿Te identificas con alguna?</h2>
+    <p class="lead">Si marcaste al menos una, el problema no es tu sueldo. Es no ver a dónde se va.</p>
+    <div class="dores">
+      <div>Cobras el día 5 y para el 15 ya no sabes a dónde se fue el dinero.</div>
+      <div>Llega el estado de cuenta de la tarjeta y te asustas con el monto.</div>
+      <div>Hasta anotas tus gastos, pero nunca sabes cuánto puedes gastar todavía.</div>
+      <div>Los pedidos de comida y las suscripciones parecen poco, pero a fin de mes pesan.</div>
+    </div>
+    <p class="virada">La plantilla te muestra todo esto en una sola pantalla, en segundos.</p>
+  </div>
+</section>
+
+<!-- DEMONSTRAÇÃO -->
+<section>
+  <div class="wrap">
+    <h2>Mira la plantilla por dentro</h2>
+    <p class="lead">Este es el Panel. Se calcula automáticamente a partir de los gastos que anotas.</p>
+    <!-- Cuando el video de demostración esté listo, puede ir en lugar de esta imagen -->
+    <div class="tela">
+      <img src="assets/panel.jpg" alt="Panel de la plantilla: cuánto puedes gastar al día, días para el pago y la categoría que pasó su límite" width="1525" height="1015" loading="lazy">
+    </div>
+    <p class="legenda">Ejemplo con un sueldo de $ 2,500. Tú pones tus propios montos, en tu moneda.</p>
+  </div>
+</section>
+
+<!-- BENEFÍCIOS -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>Lo que la plantilla te muestra</h2>
+    <p class="lead">Sin saber Excel y sin hacer cuentas de cabeza.</p>
+    <div class="grid">
+      <div class="card"><div class="ico">$</div><h3>Cuánto puedes gastar al día</h3><p>Un número grande arriba te dice cuánto puedes gastar al día hasta tu próximo pago.</p></div>
+      <div class="card"><div class="ico">!</div><h3>Qué pasó su límite</h3><p>La categoría que se pasa del límite se pone roja al instante. La que está cerca, amarilla.</p></div>
+      <div class="card"><div class="ico">%</div><h3>A dónde se fue cada peso</h3><p>Un gráfico muestra cuánto se fue en súper, servicios, comida a domicilio, ocio y lo demás.</p></div>
+      <div class="card"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="6" width="18" height="12" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><h3>Lo que llega en la tarjeta</h3><p>Ves cuánto llevas gastado con tarjeta de crédito antes de que llegue el estado de cuenta.</p></div>
+      <div class="card"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 16 10 10 14 14 20 7"/><polyline points="15 7 20 7 20 12"/></svg></div><h3>Tu mayor gasto</h3><p>La plantilla señala tu mayor gasto y cuánto pesa en tu sueldo.</p></div>
+      <div class="card"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/></svg></div><h3>Funciona en el celular</h3><p>Ábrela en Google Sheets y anota el gasto al momento, estés donde estés.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="passos">
+  <div class="wrap">
+    <h2>Cómo funciona</h2>
+    <p class="lead">Tres pasos. Puedes empezar hoy mismo.</p>
+    <div class="passo"><b>1</b><div><h3>Pon tu sueldo</h3><p>Escribe cuánto ganas, qué día cobras y cuánto quieres ahorrar en el mes.</p></div></div>
+    <div class="passo"><b>2</b><div><h3>Anota tus gastos</h3><p>Una fila por gasto: fecha, descripción, categoría y monto. La categoría la eliges de una lista.</p></div></div>
+    <div class="passo"><b>3</b><div><h3>Abre el Panel</h3><p>Listo: ves cuánto puedes gastar al día, qué se pasó y a dónde se fue tu dinero.</p></div></div>
+    <div class="cores">
+      <span style="background:#FFF2CC">Amarillo: tú llenas</span>
+      <span style="background:#fff;border:1px solid #ddd">Blanco: tú anotas</span>
+      <span style="background:#E2EFDA">Verde: la plantilla calcula</span>
+    </div>
+  </div>
+</section>
+
+<!-- OFERTA -->
+<section class="oferta" id="comprar">
+  <div class="wrap">
+    <h2>Empieza a ver a dónde se va tu sueldo</h2>
+    <p class="lead" style="color:#e1f0e6">Por menos de lo que cuesta un pedido de comida a domicilio.</p>
+    <div class="box">
+      <ul>
+        <li>Plantilla ¿A Dónde Se Va Mi Sueldo? (.xlsx)</li>
+        <li>Funciona en Excel y Google Sheets</li>
+        <li>Ejemplo lleno e instrucciones paso a paso</li>
+        <li>10 categorías con límites que tú ajustas</li>
+        <li>Acceso inmediato después de la compra</li>
+      </ul>
+      <div class="por">US$ 6.90</div>
+      <p class="obs">Pago único, en tu moneda local.</p>
+      <a class="btn" href="https://pay.hotmart.com/D109082704B">Quiero mi plantilla</a>
+    </div>
+    <p class="garantia">Garantía de 7 días: si no te gusta, pides el reembolso directo en Hotmart.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="wrap">
+    <h2>Preguntas frecuentes</h2>
+    <details><summary>¿Necesito saber Excel?</summary><p>No. Solo llenas las celdas amarillas y anotas tus gastos. La plantilla hace todas las cuentas.</p></details>
+    <details><summary>¿Funciona en el celular?</summary><p>Sí. Abre el archivo en Google Sheets o en la app de Excel y anota tus gastos desde el celular.</p></details>
+    <details><summary>¿Funciona en Google Sheets?</summary><p>Sí. En Google Drive, haz clic en el archivo y elige Abrir con › Hojas de cálculo de Google.</p></details>
+    <details><summary>¿Sirve para mi país?</summary><p>Sí. La plantilla usa el símbolo $ y funciona con pesos, soles, dólares o cualquier moneda. En Hotmart pagas en tu moneda local.</p></details>
+    <details><summary>¿Cómo recibo la plantilla?</summary><p>Justo después de la compra, Hotmart te envía el acceso a tu correo. Descargas el archivo y ya la puedes usar.</p></details>
+    <details><summary>¿Puedo cambiar las categorías?</summary><p>Sí. Cambia los nombres y los límites en la hoja Configurar y el Panel se actualiza solo.</p></details>
+    <details><summary>¿Y el mes siguiente?</summary><p>Guarda una copia del archivo con el nombre del mes y borra los gastos anteriores. Así tienes el historial de cada mes.</p></details>
+    <div class="final" style="margin-top:34px">
+      <a class="btn" href="https://pay.hotmart.com/D109082704B">Quiero la mía por US$ 6.90</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>IuleApp • ¿Dudas? <a href="mailto:iuletorres@outlook.com">iuletorres@outlook.com</a></p>
+  <p style="margin-top:6px">Los montos de la imagen son un ejemplo. Esta plantilla es una herramienta de organización y no sustituye la asesoría financiera profesional.</p>
+</footer>
+
+<div class="fixa"><a class="btn" href="https://pay.hotmart.com/D109082704B">Comprar por US$ 6.90</a></div>
+
+<script>
+(function(){var b=document.querySelector('.fixa');if(!b)return;
+function f(){b.classList.toggle('on',window.scrollY>650)}
+window.addEventListener('scroll',f,{passive:true});f();})();
+</script>
+</body>
+</html>
